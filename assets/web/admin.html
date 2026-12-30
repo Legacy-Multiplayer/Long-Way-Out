@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="phone.js"></script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div id="win">
+        <div id="top">
+            <h1>Admin<span id="rank"></span></h1><button class="tab on" data-v="players">Players</button><button
+                class="tab" data-v="world">Run</button><button class="tab" data-v="bans">Bans</button><button
+                class="tab head" data-v="admins">Admins</button><button class="tab" data-v="log">Log</button>
+            <div id="me"></div><button id="x">Close</button>
+        </div>
+        <div class="v" id="players">
+            <div id="list"></div>
+            <div id="who"></div>
+        </div>
+        <div class="v hide" id="world"></div>
+        <div class="v hide" id="bans">
+            <table id="bt"></table>
+        </div>
+        <div class="v hide" id="admins">
+            <table id="at"></table>
+        </div>
+        <div class="v hide" id="log">
+            <table id="lt"></table>
+        </div>
+    </div>
+    <div id="toast"></div>
+    <script src="admin.js"></script>
+</body>
+
+</html>

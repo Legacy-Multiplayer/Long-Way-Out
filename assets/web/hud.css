@@ -1,0 +1,1245 @@
+html:root {
+    font-size: 10vh
+}
+
+:root {
+    --bone: #ece7da;
+    --dim: #a8a396;
+    --go: #c6d46a;
+    --red: #d8402b;
+    --ink: #0b0d0a;
+    --pane: rgba(13, 15, 12, .93);
+    --line: #3a3e36
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    color: var(--bone);
+    font-family: Bahnschrift, "Arial Narrow", Arial, sans-serif;
+    font-size: .15rem;
+    user-select: none
+}
+
+.hide {
+    display: none !important
+}
+
+svg {
+    display: block;
+    width: 100%;
+    fill: currentColor
+}
+
+#all {
+    position: absolute;
+    inset: 0
+}
+
+#play {
+    text-shadow: 0 .02rem .05rem #000
+}
+
+#goal {
+    position: absolute;
+    left: .24rem;
+    top: .24rem;
+    max-width: 4.4rem
+}
+
+#goal b {
+    display: block;
+    font-size: .24rem;
+    line-height: 1.15;
+    font-weight: 700
+}
+
+#goal span {
+    display: block;
+    margin-top: .05rem;
+    color: #c9c4b6;
+    line-height: 1.35
+}
+
+#steps {
+    display: flex;
+    gap: .05rem;
+    margin-bottom: .1rem
+}
+
+#steps i {
+    width: .34rem;
+    height: .05rem;
+    background: #0009
+}
+
+#steps i.done {
+    background: var(--bone)
+}
+
+#steps i.on {
+    background: var(--red)
+}
+
+#way {
+    display: flex;
+    align-items: center;
+    gap: .1rem;
+    margin-top: .11rem;
+    font-size: .21rem;
+    font-weight: 700
+}
+
+#way i {
+    width: .26rem;
+    height: .07rem;
+    background: #b8f03c
+}
+
+/* GTA draws its radar in the bottom left corner on a computer and in the top left one on a phone */
+html:not(.touch) #me {
+    left: 23vw
+}
+
+html:not(.touch) #team {
+    bottom: 2.7rem;
+    left: 3vw
+}
+
+#new {
+    position: absolute;
+    top: 24%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+    transition: opacity .5s;
+    pointer-events: none;
+    width: 10rem;
+    max-width: 92vw
+}
+
+#new small {
+    display: block;
+    font-size: .17rem;
+    color: var(--dim)
+}
+
+#new b {
+    display: block;
+    font-size: .46rem;
+    line-height: 1.1
+}
+
+#new.up {
+    opacity: 1
+}
+
+#time {
+    position: absolute;
+    top: .2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3.4rem;
+    text-align: center
+}
+
+#time b {
+    font-size: .44rem;
+    line-height: 1;
+    color: var(--bone)
+}
+
+#time .bar {
+    margin-top: .06rem
+}
+
+#time small {
+    color: var(--dim)
+}
+
+.bar {
+    height: .08rem;
+    background: #000b
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: var(--bone);
+    transition: width .25s
+}
+
+#me {
+    position: absolute;
+    left: .24rem;
+    bottom: .24rem;
+    display: flex;
+    gap: .16rem;
+    align-items: flex-end
+}
+
+#hp {
+    width: 2.6rem
+}
+
+#hp b {
+    font-size: .46rem;
+    line-height: .9;
+    font-weight: 700
+}
+
+#hp small {
+    font-size: .15rem;
+    color: var(--dim);
+    margin-left: .1rem
+}
+
+#hp .bar {
+    height: .12rem;
+    margin-top: .07rem
+}
+
+#hp.low b {
+    color: var(--red);
+    animation: beat .8s infinite
+}
+
+#hp.low .bar i {
+    background: var(--red)
+}
+
+@keyframes beat {
+    50% {
+        opacity: .55
+    }
+}
+
+.kit {
+    position: relative;
+    width: .56rem;
+    height: .56rem;
+    padding: .09rem;
+    background: rgba(10, 12, 9, .72);
+    color: var(--bone)
+}
+
+.kit.none {
+    color: #55574f
+}
+
+.kit em {
+    position: absolute;
+    right: .05rem;
+    bottom: .02rem;
+    font-style: normal;
+    font-weight: 700
+}
+
+.kit u {
+    position: absolute;
+    left: .05rem;
+    top: .02rem;
+    text-decoration: none;
+    font-size: .12rem;
+    color: var(--dim)
+}
+
+#team {
+    position: absolute;
+    left: .24rem;
+    bottom: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: .1rem
+}
+
+#team div.p {
+    width: 2rem
+}
+
+#team p {
+    margin: 0 0 .03rem;
+    display: flex;
+    justify-content: space-between
+}
+
+#team .bar {
+    height: .06rem
+}
+
+#team .down {
+    color: var(--red)
+}
+
+#team .down i {
+    background: var(--red)
+}
+
+#team .dead {
+    opacity: .45
+}
+
+#gun {
+    position: absolute;
+    right: .24rem;
+    bottom: .24rem;
+    display: flex;
+    align-items: flex-end;
+    gap: .2rem;
+    text-align: right
+}
+
+#gun img {
+    display: block;
+    width: 2.2rem;
+    height: 1.1rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0 .025rem #fff8) drop-shadow(0 .03rem .06rem #000)
+}
+
+#gun img.in {
+    animation: gi .22s ease-out
+}
+
+@keyframes gi {
+    from {
+        transform: translateX(.5rem);
+        opacity: 0
+    }
+}
+
+#gun p {
+    margin: 0;
+    white-space: nowrap
+}
+
+#gn {
+    font-size: .16rem;
+    color: var(--dim)
+}
+
+#gun .t2 {
+    color: #8fc7ff
+}
+
+#gun .t3 {
+    color: #f0c040
+}
+
+#clip {
+    font-size: .56rem;
+    line-height: 1;
+    font-weight: 700
+}
+
+#rest {
+    font-size: .26rem;
+    color: #c9c4b6;
+    margin-left: .09rem
+}
+
+#clip.low,
+#rest.low {
+    color: #ff4a35
+}
+
+#clip.kick {
+    animation: kk .09s
+}
+
+@keyframes kk {
+    from {
+        transform: translateY(-.05rem)
+    }
+}
+
+#clip {
+    display: inline-block
+}
+
+#use {
+    position: absolute;
+    right: .3rem;
+    bottom: 1.9rem;
+    display: flex;
+    align-items: center;
+    gap: .12rem;
+    padding: .1rem .16rem .1rem .1rem;
+    background: rgba(10, 12, 9, .78);
+    font-size: .18rem
+}
+
+#use kbd {
+    font: inherit;
+    font-weight: 700;
+    width: .34rem;
+    height: .34rem;
+    line-height: .34rem;
+    text-align: center;
+    background: var(--bone);
+    color: var(--ink);
+    text-shadow: none
+}
+
+#prog {
+    position: absolute;
+    right: .3rem;
+    bottom: 1.76rem;
+    width: 3rem;
+    height: .08rem;
+    background: #000b;
+    visibility: hidden
+}
+
+#prog i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--go)
+}
+
+#radio {
+    position: absolute;
+    left: 50%;
+    bottom: 1.2rem;
+    transform: translateX(-50%);
+    width: min(7.8rem, 60vw);
+    display: flex;
+    gap: .16rem;
+    align-items: center;
+    padding: .12rem .18rem;
+    background: rgba(10, 12, 9, .8)
+}
+
+#radio b {
+    display: block;
+    color: var(--go);
+    font-size: .14rem
+}
+
+#radio span {
+    font-size: .175rem;
+    line-height: 1.35
+}
+
+#wave {
+    flex: none;
+    display: flex;
+    gap: .035rem;
+    align-items: center;
+    height: .34rem
+}
+
+#wave i {
+    width: .045rem;
+    height: 30%;
+    background: var(--go);
+    animation: w .5s infinite alternate
+}
+
+#wave i:nth-child(2) {
+    animation-delay: .12s
+}
+
+#wave i:nth-child(3) {
+    animation-delay: .3s
+}
+
+#wave i:nth-child(4) {
+    animation-delay: .2s
+}
+
+@keyframes w {
+    to {
+        height: 100%
+    }
+}
+
+#from {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5.2rem;
+    height: 5.2rem;
+    margin: -2.6rem;
+    pointer-events: none
+}
+
+#from svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #e0301c;
+    stroke-width: 2.4;
+    stroke-linecap: round
+}
+
+#blood,
+#downed,
+#slime,
+#stat {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+}
+
+#blood {
+    opacity: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 45%, #7d0f08cc 100%), radial-gradient(circle at 8% 20%, #8a0f08 0 5%, transparent 9%), radial-gradient(circle at 94% 72%, #8a0f08 0 6%, transparent 11%), radial-gradient(circle at 84% 8%, #8a0f08 0 3%, transparent 6%)
+}
+
+#downed {
+    background: radial-gradient(ellipse, transparent 22%, #2d0502e6 95%)
+}
+
+#slime {
+    opacity: 0;
+    background: radial-gradient(circle at 30% 34%, #4b6b16 0 17%, transparent 24%), radial-gradient(circle at 66% 58%, #3d5a10 0 21%, transparent 29%), radial-gradient(circle at 52% 14%, #57771c 0 11%, transparent 17%), radial-gradient(circle at 12% 80%, #4b6b16 0 14%, transparent 21%), radial-gradient(circle at 88% 22%, #3d5a10 0 13%, transparent 20%), #3c541570
+}
+
+#state {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22%;
+    text-align: center
+}
+
+#state b {
+    display: block;
+    font-size: .54rem;
+    line-height: 1.1;
+    color: var(--red)
+}
+
+#state span {
+    font-size: .18rem
+}
+
+#state .bar {
+    width: 2.6rem;
+    margin: .16rem auto 0
+}
+
+#state .bar i {
+    background: var(--go);
+    transition: none
+}
+
+#toast {
+    position: absolute;
+    top: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: .09rem .2rem;
+    background: rgba(10, 12, 9, .85);
+    font-size: .18rem;
+    opacity: 0;
+    transition: opacity .2s;
+    white-space: nowrap
+}
+
+#loot {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-auto-flow: column;
+    align-content: center;
+    justify-content: center;
+    gap: .2rem;
+    background: rgba(5, 6, 4, .55)
+}
+
+.pane {
+    width: 4.6rem;
+    background: var(--pane);
+    padding: .2rem
+}
+
+.pane h2 {
+    margin: 0 0 .16rem;
+    font-size: .24rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline
+}
+
+.pane h2 small {
+    font-size: .14rem;
+    font-weight: 400;
+    color: var(--dim)
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .08rem
+}
+
+.slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: #1b1f19;
+    border-bottom: .035rem solid #2c302a;
+    padding: .17rem;
+    color: var(--bone)
+}
+
+.slot.full {
+    cursor: pointer
+}
+
+.slot.full:hover,
+.slot.full:active {
+    background: #2b3128
+}
+
+.t1 {
+    border-color: #8b8a80
+}
+
+.t2 {
+    border-color: #6fa0c4
+}
+
+.t3 {
+    border-color: #c98a2f
+}
+
+.t4 {
+    border-color: #d8402b
+}
+
+.slot.new {
+    animation: pop .28s
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.8);
+        background: #4a5140
+    }
+}
+
+.slot.wait:after {
+    content: "";
+    position: absolute;
+    inset: 32%;
+    border: .035rem solid #4b5046;
+    border-top-color: var(--go);
+    border-radius: 50%;
+    animation: sp .8s linear infinite
+}
+
+@keyframes sp {
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+.slot.later {
+    opacity: .45
+}
+
+.slot.arm {
+    padding: .04rem;
+    background: radial-gradient(ellipse, #6d7363, #2b3027 85%)
+}
+
+.slot.arm img {
+    width: 100%
+}
+
+.held {
+    display: flex;
+    gap: .14rem;
+    align-items: center;
+    margin-top: .1rem;
+    padding: .07rem .12rem;
+    background: #1b1f19;
+    border-left: .035rem solid
+}
+
+.held img {
+    width: 1.2rem;
+    height: .6rem;
+    background: radial-gradient(ellipse, #6d7363, #2b3027 85%)
+}
+
+.held span {
+    color: var(--dim);
+    display: block
+}
+
+#info {
+    min-height: .64rem;
+    margin-top: .14rem
+}
+
+#info b {
+    display: block;
+    font-size: .19rem
+}
+
+#info span {
+    color: var(--dim)
+}
+
+.row {
+    display: flex;
+    gap: .08rem;
+    margin-top: .1rem
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: #2c3229;
+    padding: .11rem .18rem;
+    cursor: pointer
+}
+
+button:hover {
+    background: #3b4336
+}
+
+button.go {
+    background: var(--go);
+    color: var(--ink);
+    font-weight: 700
+}
+
+#paper {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-1.2deg);
+    width: 5.2rem;
+    padding: .4rem;
+    background: #d8cfb4;
+    color: #25211a;
+    font-family: "Segoe Print", "Bradley Hand", Georgia, serif;
+    font-size: .2rem;
+    line-height: 1.6;
+    box-shadow: 0 .2rem .6rem #000
+}
+
+#paper b {
+    display: block;
+    margin-bottom: .12rem
+}
+
+#paper small {
+    display: block;
+    margin-top: .2rem;
+    font: .14rem Bahnschrift, Arial, sans-serif;
+    color: #6b6350
+}
+
+#full {
+    position: absolute;
+    inset: 0;
+    background: var(--ink) center/cover
+}
+
+#full:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #0b0d0ae0, #0b0d0a00 60%)
+}
+
+#full .in {
+    position: absolute;
+    left: 7vw;
+    bottom: .9rem;
+    width: min(8rem, 80vw)
+}
+
+#full h1 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: .92;
+    font-weight: 700
+}
+
+#full p {
+    margin: .14rem 0 0;
+    color: var(--bone);
+    font-size: .2rem;
+    line-height: 1.4
+}
+
+#full .bar {
+    margin-top: .3rem
+}
+
+#full .bar i {
+    background: var(--go)
+}
+
+#full.lost {
+    background: #1a0503 !important
+}
+
+#full.lost h1 {
+    color: var(--red)
+}
+
+#full.lost .in,
+#full.won .in {
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+#full table {
+    margin-top: .3rem;
+    font-size: .19rem;
+    border-collapse: collapse;
+    width: 100%
+}
+
+#full td {
+    padding: .09rem 0;
+    border-top: 1px solid var(--line)
+}
+
+#full td+td {
+    text-align: right
+}
+
+#sum {
+    display: flex;
+    gap: .4rem;
+    margin-top: .24rem
+}
+
+#sum b {
+    display: block;
+    font-size: .34rem
+}
+
+#sum span {
+    color: var(--dim)
+}
+
+#leave {
+    position: absolute;
+    right: .2rem;
+    top: .14rem;
+    padding: .06rem .12rem;
+    background: rgba(10, 12, 9, .6);
+    color: var(--dim);
+    font-size: .13rem
+}
+
+/* the walkie-talkie: tucked away at the edge, slides in while someone talks */
+#ht {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 1.9rem;
+    height: 3.4rem;
+    margin-top: -2rem;
+    transform: translateX(1.66rem);
+    transition: transform .28s cubic-bezier(.2, .9, .3, 1);
+    text-shadow: none
+}
+
+#ht.up {
+    transform: translateX(-.24rem)
+}
+
+#ht .ant {
+    position: absolute;
+    left: .26rem;
+    top: -.9rem;
+    width: .15rem;
+    height: 1rem;
+    background: linear-gradient(90deg, #0d0f0c, #33382e, #0d0f0c);
+    border-radius: .07rem .07rem 0 0
+}
+
+#ht .knob {
+    position: absolute;
+    right: .3rem;
+    top: -.19rem;
+    width: .32rem;
+    height: .22rem;
+    background: repeating-linear-gradient(90deg, #14170f 0 .03rem, #3a4034 .03rem .06rem);
+    border-radius: .04rem .04rem 0 0
+}
+
+#ht .case {
+    position: absolute;
+    inset: 0;
+    padding: .15rem .14rem;
+    background: linear-gradient(100deg, #20251c, #343b2d 30%, #262c21 75%, #161a13);
+    border-radius: .14rem .14rem .1rem .1rem;
+    box-shadow: 0 .1rem .3rem #000a, inset 0 .02rem 0 #525b46
+}
+
+#ht .lcd {
+    height: 1.5rem;
+    padding: .1rem;
+    background: #8f9f63;
+    color: #1b2110;
+    font-family: Consolas, "Courier New", monospace;
+    border-radius: .05rem;
+    box-shadow: inset 0 .04rem .1rem #0009;
+    overflow: hidden
+}
+
+#ht:not(.up) .lcd {
+    background: #4d5638
+}
+
+#ht .lcd p {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: .135rem;
+    font-weight: 700
+}
+
+#names {
+    margin-top: .08rem;
+    height: .64rem;
+    overflow: hidden
+}
+
+#names div {
+    font-size: .19rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+#ht .sig {
+    display: flex;
+    align-items: flex-end;
+    gap: .035rem;
+    height: .3rem
+}
+
+#ht .sig i {
+    flex: 1;
+    height: 12%;
+    background: #1b2110
+}
+
+#ht.up .sig i {
+    animation: sig .42s infinite alternate
+}
+
+@keyframes sig {
+    to {
+        height: 100%
+    }
+}
+
+#ht .led {
+    position: absolute;
+    right: .16rem;
+    top: 1.8rem;
+    width: .13rem;
+    height: .13rem;
+    border-radius: 50%;
+    background: #3a1512
+}
+
+#ht.rx .led {
+    background: #b8e04a;
+    box-shadow: 0 0 .14rem #b8e04a
+}
+
+#ht.tx .led {
+    background: #ff4a2f;
+    box-shadow: 0 0 .16rem #ff4a2f
+}
+
+#ht .lab {
+    position: absolute;
+    left: .16rem;
+    top: 1.79rem;
+    font-size: .135rem;
+    color: #a8a396
+}
+
+#ht .gr {
+    position: absolute;
+    left: .3rem;
+    right: .3rem;
+    top: 2.14rem;
+    height: .96rem;
+    background: repeating-linear-gradient(0deg, #0c0e0a 0 .055rem, transparent .055rem .13rem)
+}
+
+#hold {
+    position: absolute;
+    right: .34rem;
+    top: 50%;
+    margin-top: 1.46rem;
+    display: flex;
+    gap: .08rem;
+    align-items: center;
+    font-size: .15rem;
+    color: var(--dim)
+}
+
+#hold kbd {
+    font: inherit;
+    font-weight: 700;
+    width: .26rem;
+    line-height: .26rem;
+    text-align: center;
+    background: var(--bone);
+    color: var(--ink);
+    text-shadow: none
+}
+
+#ht.left,
+#hold.left {
+    right: auto
+}
+
+#ht.left {
+    left: 0;
+    transform: translateX(-1.66rem)
+}
+
+#ht.left.up {
+    transform: translateX(.24rem)
+}
+
+/* A phone: everything bigger, clear of GTA's stick, radar and buttons. The gun sits on GTA's own weapon switch, so a tap there
+   changes guns. The buttons are a page of their own (touch.html) at the right of the middle, under the clock. */
+html.touch {
+    font-size: min(18vh, 8.4vw)
+}
+
+.touch #goal {
+    left: 16.5vw;
+    top: 2vh;
+    max-width: 20vw
+}
+
+.touch #goal span {
+    font-size: .14rem
+}
+
+.touch #time {
+    width: 2.2rem;
+    top: 1.5vh
+}
+
+.touch #time b {
+    font-size: .36rem
+}
+
+.touch #me {
+    left: 39vw;
+    bottom: 2vh
+}
+
+.touch .kit,
+.touch #hold,
+.touch #leave {
+    display: none
+}
+
+.touch #hold.muted {
+    display: flex
+}
+
+.touch #hp {
+    width: 22vw
+}
+
+.touch #hp b {
+    font-size: .36rem
+}
+
+.touch #team {
+    left: 16.5vw;
+    top: 40vh;
+    bottom: auto;
+    gap: .06rem
+}
+
+.touch #team div.p {
+    width: 1.6rem
+}
+
+.touch #team p span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.touch #team p span:last-child {
+    margin-left: .08rem
+}
+
+.touch #gun {
+    top: 1.5vh;
+    right: 1.5vw;
+    bottom: auto;
+    gap: .08rem
+}
+
+.touch #gun img {
+    width: 1.25rem;
+    height: .62rem
+}
+
+.touch #clip {
+    font-size: .36rem
+}
+
+.touch #rest {
+    font-size: .2rem
+}
+
+.touch #use {
+    left: 47vw;
+    right: auto;
+    top: 33vh;
+    bottom: auto
+}
+
+.touch #prog {
+    left: 47vw;
+    right: auto;
+    top: 32.5vh;
+    bottom: auto;
+    width: 38.5vw
+}
+
+.touch #radio {
+    bottom: 17vh;
+    width: 46vw
+}
+
+.touch #toast {
+    top: 36vh
+}
+
+.touch #new {
+    top: 40vh
+}
+
+.touch #state {
+    top: 52vh
+}
+
+.touch #state b {
+    font-size: .4rem
+}
+
+.touch #ht {
+    font-size: .11rem;
+    top: 62vh
+}
+
+.touch #loot {
+    align-content: stretch;
+    gap: 1.5vw
+}
+
+.touch .pane {
+    overflow-y: auto;
+    width: min(4.6rem, 46vw)
+}
+
+.touch .pane {
+    padding: .12rem .16rem
+}
+
+.touch .pane h2 {
+    margin: 0 0 .08rem
+}
+
+.touch .pane .row button {
+    padding: .15rem .2rem
+}
+
+.touch #guns {
+    margin-top: .08rem
+}
+
+.touch #guns .gun {
+    padding: .03rem .1rem
+}
+
+.touch #guns img {
+    height: .42rem
+}
+
+.touch #mg>* {
+    aspect-ratio: auto;
+    height: .68rem
+}
+
+.touch #info {
+    min-height: .46rem;
+    margin-top: .06rem
+}
+
+.touch .row {
+    margin-top: .07rem
+}
+
+.touch #full h1 {
+    font-size: .7rem
+}
+
+.touch #full.lost .in,
+.touch #full.won .in {
+    max-height: 96vh;
+    overflow-y: auto
+}
+
+.touch #paper {
+    max-height: 94vh;
+    overflow-y: auto
+}
+
+.shake {
+    animation: sh .5s
+}
+
+@keyframes sh {
+    20% {
+        transform: translate(-.14rem, .1rem)
+    }
+
+    40% {
+        transform: translate(.12rem, -.1rem)
+    }
+
+    60% {
+        transform: translate(-.09rem, -.06rem)
+    }
+
+    80% {
+        transform: translate(.06rem, .04rem)
+    }
+}

@@ -1,0 +1,99 @@
+/* The buttons a phone has in a game. This page is only as big as they are: touches beside it still belong to GTA. */
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    color: #ece7da;
+    font-family: Bahnschrift, "Arial Narrow", Arial, sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent
+}
+
+body {
+    display: flex;
+    gap: 1%;
+    touch-action: none
+}
+
+.hide {
+    display: none !important
+}
+
+button {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 12, 9, .66);
+    color: inherit;
+    font: inherit;
+    display: grid;
+    place-items: center
+}
+
+button:active {
+    background: #c6d46a;
+    color: #0b0d0a
+}
+
+svg {
+    display: block;
+    height: 58vh;
+    max-width: 78%;
+    fill: currentColor
+}
+
+.none {
+    color: #777a6e
+}
+
+em {
+    position: absolute;
+    right: 9%;
+    bottom: 4%;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 30vh;
+    line-height: 1;
+    text-shadow: 0 0 4px #000, 0 0 4px #000
+}
+
+#use {
+    flex: 2.7;
+    padding: 0 2%;
+    font-size: 30vh;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #a8a396
+}
+
+#use span {
+    max-height: 64vh;
+    overflow: hidden
+}
+
+#use.on {
+    background: #ece7da;
+    color: #0b0d0a
+}
+
+#use.on:active {
+    background: #c6d46a
+}
+
+#lobby {
+    flex: none;
+    width: 34%;
+    margin-left: auto;
+    font-size: 32vh;
+    font-weight: 700
+}

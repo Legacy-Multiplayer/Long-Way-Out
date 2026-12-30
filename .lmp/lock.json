@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "input": "{\"dependencies\":{\"legacy-multiplayer/ipl-loader\":\"1.1.3\",\"legacy-multiplayer/android-check\":\"1.0.0\",\"legacy-multiplayer/addon-sqlite\":\"1.0.1\",\"legacy-multiplayer/addon-sscanf\":\"1.0.1\"},\"platform\":\"both\",\"examples\":false}",
+  "packages": {
+    "legacy-multiplayer/addon-sqlite": {
+      "schema": 1,
+      "repository": "Legacy-Multiplayer/Addon-SQLite",
+      "kind": "addon",
+      "sdkApi": 1,
+      "dependencies": {},
+      "version": "1.0.1",
+      "artifacts": [
+        {
+          "platform": "linux-x86",
+          "format": "tar.gz",
+          "sha256": "67e60dc8390697270a24bae8f2721eddbec6a32c0efc6ecbcd67a34c4eb68c35",
+          "files": [
+            {
+              "from": "Addon-SQLite/Addon-SQLite.so",
+              "to": "addons/Addon-SQLite.so"
+            },
+            {
+              "from": "definitions/Addon-SQLite.d.lua",
+              "to": "Addon-SQLite.d.lua",
+              "kind": "definition"
+            },
+            {
+              "from": "Addon-SQLite/examples/README.md",
+              "to": "examples/Addon-SQLite/README.md",
+              "kind": "example"
+            },
+            {
+              "from": "Addon-SQLite/examples/accounts.lua",
+              "to": "examples/Addon-SQLite/accounts.lua",
+              "kind": "example"
+            }
+          ],
+          "url": "https://github.com/Legacy-Multiplayer/Addon-SQLite/releases/download/v1.0.1/Addon-SQLite-linux-x86.tar.gz"
+        },
+        {
+          "platform": "windows-x86",
+          "format": "zip",
+          "sha256": "ef43da5c983be866af8187a69b99563a0ff1d14dad845178f2aa2144948b3f1c",
+          "files": [
+            {
+              "from": "Addon-SQLite/Addon-SQLite.dll",
+              "to": "addons/Addon-SQLite.dll"
+            },
+            {
+              "from": "definitions/Addon-SQLite.d.lua",
+              "to": "Addon-SQLite.d.lua",
+              "kind": "definition"
+            },
+            {
+              "from": "Addon-SQLite/examples/README.md",
+              "to": "examples/Addon-SQLite/README.md",
+              "kind": "example"
+            },
+            {
+              "from": "Addon-SQLite/examples/accounts.lua",
+              "to": "examples/Addon-SQLite/accounts.lua",
+              "kind": "example"
+            }
+          ],
+          "url": "https://github.com/Legacy-Multiplayer/Addon-SQLite/releases/download/v1.0.1/Addon-SQLite-windows-x86.zip"
+        }
+      ]
+    },
+    "legacy-multiplayer/addon-sscanf": {
+      "schema": 1,
+      "repository": "Legacy-Multiplayer/Addon-Sscanf",
+      "kind": "addon",
+      "sdkApi": 1,
+      "dependencies": {},
+      "version": "1.0.1",
+      "artifacts": [
+        {
+          "platform": "linux-x86",
+          "format": "tar.gz",
+          "sha256": "0a26958fd11347bb7c9d40f820bf99a9045773b3b43dcf3e16b7fff595bf072b",
+          "files": [
+            {
+              "from": "Addon-Sscanf/Addon-Sscanf.so",
+              "to": "addons/Addon-Sscanf.so"
+            },
+            {
+              "from": "definitions/Addon-Sscanf.d.lua",
+              "to": "Addon-Sscanf.d.lua",
+              "kind": "definition"
+            },
+            {
+              "from": "Addon-Sscanf/examples/commands.lua",
+              "to": "examples/Addon-Sscanf/commands.lua",
+              "kind": "example"
+            }
+          ],
+          "url": "https://github.com/Legacy-Multiplayer/Addon-Sscanf/releases/download/v1.0.1/Addon-Sscanf-linux-x86.tar.gz"
+        },
+        {
+          "platform": "windows-x86",
+          "format": "zip",
+          "sha256": "e1269118c25c490cce7ef37d2b83b66a017b2f2f029daf66dc283838428e2fee",
+          "files": [
+            {
+              "from": "Addon-Sscanf/Addon-Sscanf.dll",
+              "to": "addons/Addon-Sscanf.dll"
+            },
+            {
+              "from": "definitions/Addon-Sscanf.d.lua",
+              "to": "Addon-Sscanf.d.lua",
+              "kind": "definition"
+            },
+            {
+              "from": "Addon-Sscanf/examples/commands.lua",
+              "to": "examples/Addon-Sscanf/commands.lua",
+              "kind": "example"
+            }
+          ],
+          "url": "https://github.com/Legacy-Multiplayer/Addon-Sscanf/releases/download/v1.0.1/Addon-Sscanf-windows-x86.zip"
+        }
+      ]
+    },
+    "legacy-multiplayer/android-check": {
+      "schema": 1,
+      "repository": "Legacy-Multiplayer/Android-Check",
+      "kind": "include",
+      "dependencies": {},
+      "version": "1.0.0",
+      "artifacts": [
+        {
+          "platform": "universal",
+          "format": "zip",
+          "sha256": "9bf8069b60dc31bfc180e272c03426f1254fe4518254cfe0db7df199c6922f0f",
+          "url": "https://github.com/Legacy-Multiplayer/Android-Check/releases/download/v1.0.0/Android-Check-v1.0.0.zip",
+          "files": [
+            {
+              "from": "assets/web/mobile-check.html",
+              "to": "assets/web/mobile-check.html"
+            },
+            {
+              "from": "examples/main.lua",
+              "to": "examples/Android-Check/main.lua",
+              "kind": "example"
+            },
+            {
+              "from": "includes/Mobile.lua",
+              "to": "includes/Mobile.lua"
+            }
+          ]
+        }
+      ]
+    },
+    "legacy-multiplayer/ipl-loader": {
+      "schema": 1,
+      "repository": "Legacy-Multiplayer/IPL-Loader",
+      "kind": "include",
+      "dependencies": {
+        "Legacy-Multiplayer/Addon-Sscanf": "^1.0.1"
+      },
+      "version": "1.1.3",
+      "artifacts": [
+        {
+          "platform": "universal",
+          "format": "zip",
+          "sha256": "a94d3059b7ac0679718b9f4802213a27e33d7cf5b02ed4b87aba8eb0c5ca54f3",
+          "url": "https://github.com/Legacy-Multiplayer/IPL-Loader/releases/download/v1.1.3/IPL-Loader-v1.1.3.zip",
+          "files": [
+            {
+              "from": "examples/capsule/README.md",
+              "to": "examples/IPL-Loader/capsule/README.md",
+              "kind": "example"
+            },
+            {
+              "from": "examples/capsule/capsule.ide",
+              "to": "examples/IPL-Loader/capsule/capsule.ide",
+              "kind": "example"
+            },
+            {
+              "from": "examples/capsule/capsule.ipl",
+              "to": "examples/IPL-Loader/capsule/capsule.ipl",
+              "kind": "example"
+            },
+            {
+              "from": "examples/capsule/main.lua",
+              "to": "examples/IPL-Loader/capsule/main.lua",
+              "kind": "example"
+            },
+            {
+              "from": "examples/capsule/map.lua",
+              "to": "examples/IPL-Loader/capsule/map.lua",
+              "kind": "example"
+            },
+            {
+              "from": "examples/main.lua",
+              "to": "examples/IPL-Loader/main.lua",
+              "kind": "example"
+            },
+            {
+              "from": "examples/maps/grove-demo.ipl",
+              "to": "examples/IPL-Loader/maps/grove-demo.ipl",
+              "kind": "example"
+            },
+            {
+              "from": "includes/IDE.lua",
+              "to": "includes/IDE.lua"
+            },
+            {
+              "from": "includes/IPL.lua",
+              "to": "includes/IPL.lua"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

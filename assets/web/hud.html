@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="phone.js"></script>
+    <link rel="stylesheet" href="hud.css">
+</head>
+
+<body>
+    <div id="all">
+        <div id="blood"></div>
+        <div id="downed" class="hide"></div>
+        <div id="slime"></div>
+        <div id="play" class="hide">
+            <div id="goal">
+                <div id="steps"></div><b id="g1"></b><span id="g2"></span>
+                <div id="way" class="hide"><i></i><span id="metres" style="margin:0;color:var(--bone)"></span><span
+                        style="margin:0;font-size:.16rem;font-weight:400">Follow the green line</span></div>
+            </div>
+            <div id="new"><small></small><b></b></div>
+            <div id="time" class="hide"><b id="tm"></b>
+                <div class="bar"><i id="tb"></i></div><small id="until"></small>
+            </div>
+            <div id="from"></div>
+            <div id="me">
+                <div id="hp"><b id="h">100</b><small id="count"></small>
+                    <div class="bar"><i id="hb" style="width:100%"></i></div>
+                </div>
+                <div class="kit" id="mk"><u>H</u><em></em></div>
+                <div class="kit" id="pl"><u>X</u><em></em></div>
+                <div class="kit" id="bo"><u>G</u><em></em></div>
+                <div class="kit" id="ba"><u>I</u></div>
+            </div>
+            <div id="team"></div>
+            <div id="state" class="hide"><b id="s1"></b><span id="s2"></span>
+                <div class="bar hide" id="st"><i id="sb"></i></div>
+            </div>
+            <div id="gun" class="hide">
+                <div>
+                    <p id="gn"></p>
+                    <p><span id="clip"></span><span id="rest"></span></p>
+                </div><img id="gi" alt="">
+            </div>
+            <div id="use" class="hide"><kbd id="e">E</kbd><span id="pt"></span></div>
+            <div id="prog"><i id="pb"></i></div>
+            <div id="radio" class="hide">
+                <div id="wave"><i></i><i></i><i></i><i></i></div>
+                <div><b id="r1"></b><span id="r2"></span></div>
+            </div>
+            <div id="ht">
+                <div class="ant"></div>
+                <div class="knob"></div>
+                <div class="case">
+                    <div class="lcd">
+                        <p><span>CH 1</span><span id="mode">READY</span></p>
+                        <div id="names"></div>
+                        <div class="sig"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="lab">TEAM RADIO</div>
+                    <div class="led"></div>
+                    <div class="gr"></div>
+                </div>
+            </div>
+            <div id="hold"><kbd>B</kbd><span id="ho">Hold to talk</span></div>
+        </div>
+        <div id="loot" class="hide">
+            <div class="pane" id="box">
+                <h2><span id="bt"></span><small id="bs"></small></h2>
+                <div class="grid" id="bg"></div>
+            </div>
+            <div class="pane">
+                <h2>Backpack<small id="bc"></small></h2>
+                <div class="grid" id="mg"></div>
+                <div id="guns"></div>
+                <div id="info"></div>
+                <div class="row"><button id="lu">Use</button><button id="ld">Drop</button><button class="go" id="lx"
+                        style="margin-left:auto">Close</button></div>
+                <div class="row hide" id="phone"><button id="tl">Back to lobby</button><button id="ta"
+                        class="hide">Admin</button></div>
+            </div>
+        </div>
+        <div id="paper" class="hide"></div><button id="leave">Lobby (F3)</button>
+        <div id="full">
+            <div class="in">
+                <h1 id="f1"></h1>
+                <p id="f2"></p>
+                <div id="sum" class="hide"></div>
+                <table id="ft" class="hide"></table>
+                <div class="bar" id="fb"><i id="fi" style="width:0"></i></div>
+            </div>
+        </div>
+        <div id="toast"></div>
+    </div>
+    <script src="common.js"></script>
+    <script src="hud.js"></script>
+</body>
+
+</html>

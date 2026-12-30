@@ -1,0 +1,171 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="phone.js"></script>
+    <link rel="stylesheet" href="lobby.css">
+</head>
+
+<body>
+    <div id="bg"></div>
+    <div id="shade"></div>
+    <div id="login">
+        <h1>Long<br>Way<br><span>Out</span></h1>
+        <p id="who1">Connecting…</p>
+        <form id="f" class="hide" autocomplete="off"><input id="p1" type="password" maxlength="72"
+                placeholder="Password"><input id="p2" class="hide" type="password" maxlength="72"
+                placeholder="Password again"><button class="go" id="go">Log in</button></form>
+        <button id="guest">Play as guest (no coins)</button>
+        <div id="msg"></div>
+    </div>
+    <div id="lobby" class="hide">
+        <div id="top"><b class="t">Long Way <span>Out</span></b><button class="tab on"
+                data-v="playv">Play</button><button class="tab" data-v="shopv" data-m="chars">Characters</button><button
+                class="tab" data-v="shopv" data-m="guns">Weapons</button><button class="tab" data-v="shopv"
+                data-m="wear">Accessories</button><button class="tab" data-v="invv">Inventory</button><button
+                class="tab" data-v="help">Field guide</button><button class="tab hide" id="adm">Admin<span class="hot">
+                    (F2)</span></button><span id="coins"></span><label id="vol">Sound <input type="range" min="0"
+                    max="100" value="80" id="vr"></label></div>
+        <div class="view" id="playv">
+            <div id="find">
+                <div id="ways">
+                    <h2>Find a team</h2>
+                    <p>One to four survivors. Whoever makes a lobby picks the map and the difficulty, and decides who
+                        stays.</p><button class="go" id="quick">Quick play</button>
+                    <form id="make" autocomplete="off">
+                        <h3>Make a lobby</h3>
+                        <div><input class="text" id="newname" maxlength="28" placeholder="Name"><button>Create</button>
+                        </div><button type="button" class="sw" id="newpriv"><i></i>
+                            <div>Private<span>Not in the list. Friends join with a code.</span></div>
+                        </button>
+                    </form>
+                    <form id="bycode" autocomplete="off">
+                        <h3>Join with a code</h3>
+                        <div><input class="text" id="codein" maxlength="4" placeholder="ABCD"><button>Join</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="open">
+                    <h3 id="count1"></h3>
+                    <div id="rooms"></div>
+                </div>
+            </div>
+            <div id="room" class="hide">
+                <div id="plan"><input class="text" id="rname" maxlength="28" spellcheck="false">
+                    <div id="maps"></div>
+                    <p id="about"></p>
+                    <div id="sizes"></div>
+                    <p id="note"></p>
+                </div>
+                <div id="crew">
+                    <h3 id="n"></h3>
+                    <div id="who"></div>
+                    <div id="set">
+                        <div id="code"><span>Code</span><b></b><button>New</button></div>
+                        <div id="seats"><span>Survivors</span></div><button class="sw" data-k="private"><i></i>
+                            <div>Private<span>Only with the code</span></div>
+                        </button><button class="sw" data-k="late"><i></i>
+                            <div>Join while playing<span>Others can come later</span></div>
+                        </button>
+                    </div>
+                    <p id="going"></p>
+                    <div id="act"><button id="quit">Leave lobby</button><button class="go" id="play"></button></div>
+                </div>
+            </div>
+        </div>
+        <div class="view hide" id="shopv">
+            <div id="big"><img id="bi" alt=""><b id="bn"></b><span id="bt"></span><button id="bb"></button></div>
+            <div id="right">
+                <div id="kinds"></div>
+                <div id="grid"></div>
+            </div>
+        </div>
+        <div class="view hide" id="invv">
+            <div id="wear"><img id="wi" alt=""><b id="wn"></b><span>Your character</span><button class="go"
+                    id="custom">Customize</button></div>
+            <div id="own"></div>
+        </div>
+        <div class="view hide" id="help">
+            <h3>Know what is hunting you</h3>
+            <div id="cards">
+                <div style="--c:#c03a22"><b>Brute</b>
+                    <p>Soaks up a whole magazine and hits like a car. You hear its steps. Keep moving, all guns on it.
+                    </p>
+                </div>
+                <div style="--c:#7a4fd0"><b>Stalker</b>
+                    <p>Fast and quiet until it leaps. Pins one of you to the ground. A teammate can pull it off; alone,
+                        tap <span id="free">E</span>.</p>
+                </div>
+                <div style="--c:#b9c4cc"><b>Screamer</b>
+                    <p>Harmless, until it sees you. Its scream calls a horde. Kill it from far away.</p>
+                </div>
+                <div style="--c:#6d9a26"><b>Bloater</b>
+                    <p>Walks up and bursts. The slime blinds you and the smell brings more. Shoot it early.</p>
+                </div>
+            </div>
+            <table>
+                <tr>
+                    <td>E</td>
+                    <td>Search, use, hold to help a teammate up</td>
+                </tr>
+                <tr>
+                    <td>I</td>
+                    <td>Backpack: use or drop what you carry</td>
+                </tr>
+                <tr>
+                    <td>H, X</td>
+                    <td>Medkit, painkillers</td>
+                </tr>
+                <tr>
+                    <td>G</td>
+                    <td>Pipe bomb: lures the dead, then goes off</td>
+                </tr>
+                <tr>
+                    <td>L</td>
+                    <td>Flashlight</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>Hold to talk to your team on the radio</td>
+                </tr>
+                <tr>
+                    <td>F3</td>
+                    <td>Back to your lobby. You can join the game again from there</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div id="fit" class="hide">
+        <div id="stage"></div>
+        <div id="hint"></div>
+        <div id="tools"><button data-t="look">Look</button><button data-t="move">Move</button><button
+                data-t="turn">Turn</button><label>Zoom <input type="range" id="zoom" min="0.9" max="3.2"
+                    step="0.01"></label></div>
+        <div id="panel">
+            <div id="edit">
+                <h2>Customize <button class="go" id="done">Done</button></h2>
+                <h3>Wearing <span id="count"></span></h3>
+                <div class="tiles" id="wornt"></div>
+                <div id="adjust">
+                    <div id="figure"><svg id="body" viewBox="0 0 120 274"></svg><span id="bname"></span></div>
+                    <div id="rows"></div>
+                </div>
+            </div>
+            <div id="add" class="hide">
+                <h2>Add something <button id="back">Back</button></h2>
+                <div id="cats"></div>
+                <div id="store"></div>
+                <div id="deal" class="hide">
+                    <div><b id="dn"></b><span id="dp"></span></div><button class="go" id="db"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="toast"></div>
+    <script src="common.js"></script>
+    <script src="lobby.js"></script>
+</body>
+
+</html>
